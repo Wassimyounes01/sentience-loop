@@ -81,6 +81,14 @@ node lib/sentience-loop.cjs --ticks=6
 
 ---
 
+## See it run
+
+<p align="center">
+  <img src="assets/product.svg" alt="Sentience Loop — product shot" width="100%">
+</p>
+
+---
+
 ## Repository layout
 
 ```
@@ -92,6 +100,19 @@ sentience-loop/
 │   └── sensors.example.cjs ← copy-paste sensor + scorer skeletons
 └── data/                   ← predictions + belief-updates + cycle ledger (gitignored, auto-created)
 ```
+
+---
+
+## Concepts
+
+| Concept | Meaning |
+|---|---|
+| **Sensor bus** | You register sensors; each returns typed signals. A sensor that throws is logged and skipped — perception never crashes the loop. |
+| **Falsifiable prediction** | Every prediction carries confidence and a test-after horizon, and is deduped within a window — no vague claims. |
+| **Scoring** | Matured predictions are graded against ground truth you supply — the loop never grades its own homework. |
+| **Surprise** | A confident miss. It triggers a belief-update record — the highest-signal event in the loop. |
+| **Calibration** | Per-domain Brier score and hit rate; stated confidence is blended toward observed accuracy over time. |
+| **Audit trail** | Every perceive → predict → score → reflect step lands in an append-only record, so claims about the agent are checkable. |
 
 ---
 
