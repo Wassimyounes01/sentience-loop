@@ -6,10 +6,29 @@
 
 <h1 align="center">🫧 Sentience Loop</h1>
 
+Find out whether an assistant’s confidence matches what actually happens. Save each prediction before the outcome is known, then compare the two when the result arrives.
+
+## Does 85% confidence hold up over time?
+
+The demo predicts with **85% confidence** that the next counter value will be divisible by three. That happens only about one time in three. As outcomes accumulate, the displayed confidence comes down and the log flags confident misses.
+
+- **Review estimates** — Record whether a build is expected to finish on time. Compare predictions with actual finish times to spot optimistic estimates.
+- **Compare kinds of forecasts** — Track build time and test success separately. Good predictions about one can otherwise hide weak predictions about the other.
+
+> [!TIP]
+> Run `node examples/demo.cjs`. Compare the first `stated-conf` value with the later ones and the observed `hitRate`.
+
+You supply a way to check each outcome independently. If no reliable result ever arrives, a confidence score alone cannot settle the question.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
 <p align="center">
   <b>A metacognitive loop that perceives signals, makes falsifiable predictions, scores them when they mature, learns from the surprises, and keeps an honest audit trail — so an agent measures its own accuracy instead of asserting it.</b><br>
   <sub>Sentience Loop is a self-monitoring loop built on one idea from predictive processing: a system that models itself should predict, then check. Each tick it PERCEIVES signals from sensors you plug in, PREDICTS a few falsifiable things with a confidence and a test-after horizon, SCORES past predictions that have now come due against what actually happened, treats the wrong ones as SURPRISE (writing a belief-update), REFLECTS on the recent record, and RECORDS the cycle to an append-only ledger. Nothing self-judges: predictions are scored against real observed outcomes, never against the model's own opinion. Bring your own sensors and scorer; a deterministic built-in demo runs the whole loop with zero dependencies and no API key.</sub>
 </p>
+
+</details>
 
 <p align="center">
 <img src="https://img.shields.io/badge/license-MIT-8B9EF5" alt="MIT">
