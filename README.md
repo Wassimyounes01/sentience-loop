@@ -20,6 +20,18 @@ The demo predicts with **85% confidence** that the next counter value will be di
 
 You supply a way to check each outcome independently. If no reliable result ever arrives, a confidence score alone cannot settle the question.
 
+## Find out when a delivery estimate is too confident
+
+An assistant might say a parcel will arrive today with high confidence. Reading the chat tomorrow gives you the prediction but leaves you to reconcile it with the actual delivery record.
+
+**Worked example** — Register a predictor for a fictional shipping desk. On a fresh history, have it predict delivery by the evening with 90% confidence. After the deadline, let your outcome checker report that the parcel is still in transit. With the default 70% surprise threshold, inspect the missed prediction and the surprise record. Repeat with other shipments to build a history.
+
+**What you gain** — The team can compare stated confidence with observed accuracy for shipping alone. One confident miss becomes a case to investigate.
+
+**When to keep it simple** — For one parcel, check the carrier directly. The loop needs a reliable source of actual outcomes.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 <details>
 <summary><strong>Technical overview</strong></summary>
 
